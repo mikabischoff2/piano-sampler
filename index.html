@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piano-Sampler</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><h1>Piano-Sampler</h1><p>Spielt dein E-Piano automatisch, nimmt jeden Ton auf und speichert ihn als WAV.</p></header>
+<p id="support" class="note warn" hidden></p>
+
+<section><h2>1. Verbinden</h2>
+<p>USB-Kabel vom Piano zum Rechner, dazu ein AUX-Kabel vom Kopfhörerausgang in den Line-In.</p>
+<button id="connect" class="main">Piano und Audio verbinden</button>
+<div id="devices" hidden>
+<div class="row"><label>Piano (MIDI)<select id="midi"></select></label>
+<label>Aufnahme über<select id="audio"></select></label>
+<label>MIDI-Kanal<input id="channel" type="number" min="1" max="16" value="1"></label></div>
+<div class="row"><button id="test">Testton lauter Anschlag</button><div class="meter" aria-hidden="true"><i id="bar"></i></div><output id="level">–</output></div>
+<p id="testmsg" class="note" role="status"></p></div>
+</section>
+
+<section><h2>2. Klänge</h2>
+<p>Ohne Programmnummer stellst du den Klang selbst am Piano ein. Mit Nummer schaltet die App selbst um. Die Nummern stehen in der MIDI-Tabelle der Anleitung.</p>
+<div class="scroll"><table><thead><tr><th>Name</th><th>Programm (1–128)</th><th>Bank MSB</th><th>Bank LSB</th><th></th></tr></thead><tbody id="sounds"></tbody></table></div>
+<button id="addsound">Klang hinzufügen</button>
+</section>
+
+<section><h2>3. Umfang</h2>
+<div class="row"><label>Von Taste<select id="from"></select></label><label>Bis Taste<select id="to"></select></label>
+<label>Maximale Länge (Sekunden)<input id="hold" type="number" min="2" max="30" value="8"></label>
+<label>Qualität<select id="bits"><option value="16">16 Bit</option><option value="24">24 Bit</option></select></label>
+<label>Kanäle<select id="mono"><option value="0">Stereo</option><option value="1">Mono</option></select></label></div>
+<label>Anschlagstärken (1–127)<input id="vels" type="text" inputmode="numeric" value="16, 32, 48, 64, 79, 95, 111, 127"></label>
+<div class="row"><button id="detect">Stufen automatisch erkennen</button><span id="detectmsg" class="note" role="status"></span></div>
+</section>
+
+<section><h2>4. Aufnehmen</h2>
+<p id="est"></p>
+<div class="row"><button id="start" class="main">Aufnahme starten</button><button id="stop" hidden>Anhalten</button></div>
+<progress id="prog" max="1" value="0" hidden></progress>
+<p id="status" class="note" role="status"></p>
+<div id="ask" class="note warn" hidden><span id="asktext"></span> <button id="askok">Ist eingestellt</button></div>
+</section>
+
+<section><h2>5. Anhören und speichern</h2>
+<div class="row"><label>Klang<select id="view"></select></label><button id="zip" class="main">Als ZIP speichern</button><button id="del">Aufnahmen löschen</button></div>
+<p class="legend"><i class="ok"></i>fertig <i class="clip"></i>übersteuert <i class="mute"></i>stumm <i></i>fehlt</p>
+<div class="scroll"><div id="grid"></div></div>
+<div class="row"><span id="cell" class="note">Tippe auf ein Feld, um den Ton zu hören. Oben ist laut, links ist tief.</span><button id="redo" hidden>Neu aufnehmen</button></div>
+</section>
+</main>
+<script src="core.js"></script><script src="app.js"></script>
+</body></html>
