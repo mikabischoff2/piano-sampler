@@ -1,6 +1,25 @@
 # Piano-Sampler
 
-Spielt ein E-Piano über MIDI automatisch durch, nimmt jeden Ton in mehreren Anschlagstärken auf und speichert alles als WAV. Läuft komplett im Browser, die Aufnahmen bleiben auf deinem Rechner.
+**Hol dir die Klänge deines E-Pianos als WAV-Dateien.** Die App spielt dein Piano über USB von selbst durch, nimmt jede Taste in mehreren Anschlagstärken auf und speichert alles als fertiges Sample-Paket.
+
+*In English: a browser app that plays your digital piano over MIDI, records every key at several velocities and exports WAV files plus an SFZ instrument. The interface is in German.*
+
+**App öffnen:** https://mikabischoff2.github.io/piano-sampler/ (in Chrome oder Edge am Computer)
+
+Ohne Internet geht es auch: oben auf „Code“ → „Download ZIP“, entpacken und `index.html` öffnen.
+
+## Was die App kann
+
+- Nimmt bis zu 88 Tasten einzeln auf, es wird nichts umgerechnet.
+- Sucht selbst, bei welchen Anschlagstärken das Piano den Klang wechselt.
+- Nimmt mehrere Klänge nacheinander auf und schaltet sie auf Wunsch per MIDI um.
+- Sichert jeden Ton sofort. Du kannst anhalten und später weitermachen.
+- Zeigt übersteuerte und stumme Töne an, einzelne Töne lassen sich neu aufnehmen.
+- Läuft komplett im Browser. Die Aufnahmen werden nirgendwo hochgeladen.
+
+Ein Klang mit 88 Tasten und acht Anschlagstärken dauert höchstens etwa anderthalb Stunden.
+
+> **Stand:** Bisher nur mit einem simulierten Piano getestet. Probier zuerst den Testton und ein paar Tasten aus, bevor du alles aufnimmst.
 
 ## Was du brauchst
 
